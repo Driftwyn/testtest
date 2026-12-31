@@ -362,18 +362,18 @@ end
 
 local Themes = {
     Driftwyn = {
-        Background = Color3.fromRGB(7, 8, 11),
-        Background2 = Color3.fromRGB(10, 11, 15),
-        Surface = Color3.fromRGB(14, 15, 20),
-        Surface2 = Color3.fromRGB(18, 19, 24),
-        Surface3 = Color3.fromRGB(21, 22, 28),
-        Border = Color3.fromRGB(77, 24, 30),
-        BorderSoft = Color3.fromRGB(43, 33, 38),
-        Accent = Color3.fromRGB(236, 46, 61),
-        Accent2 = Color3.fromRGB(177, 22, 39),
-        Text = Color3.fromRGB(243, 243, 246),
-        TextDim = Color3.fromRGB(150, 150, 159),
-        TextFaint = Color3.fromRGB(104, 104, 114),
+        Background = Color3.fromRGB(10, 11, 14),
+        Background2 = Color3.fromRGB(13, 14, 18),
+        Surface = Color3.fromRGB(19, 20, 25),
+        Surface2 = Color3.fromRGB(25, 26, 32),
+        Surface3 = Color3.fromRGB(31, 32, 39),
+        Border = Color3.fromRGB(67, 39, 45),
+        BorderSoft = Color3.fromRGB(43, 42, 47),
+        Accent = Color3.fromRGB(204, 91, 105),
+        Accent2 = Color3.fromRGB(151, 59, 73),
+        Text = Color3.fromRGB(239, 240, 243),
+        TextDim = Color3.fromRGB(158, 161, 170),
+        TextFaint = Color3.fromRGB(112, 116, 126),
         Shadow = Color3.fromRGB(0, 0, 0),
     },
     Crimson = {
@@ -586,8 +586,7 @@ function DriftwynUI:CreateWindow(config)
         BackgroundShade.BackgroundTransparency = math.clamp(tonumber(value) or 0.62, 0, 1)
     end
 
-    AddNoiseDecor(Root, T())
-
+    -- Quiet premium detailing: a restrained accent rule instead of noisy wallpaper.
     local Header = New("Frame", {
         BackgroundColor3 = T().Background,
         BackgroundTransparency = 0.03,
@@ -611,13 +610,21 @@ function DriftwynUI:CreateWindow(config)
     local LogoWrap = New("Frame", {
         BackgroundColor3 = T().Surface,
         BorderSizePixel = 0,
-        Position = UDim2.fromOffset(20, 10),
-        Size = UDim2.fromOffset(58, 58),
+        Position = UDim2.fromOffset(22, 14),
+        Size = UDim2.fromOffset(48, 48),
         ZIndex = 7,
         Parent = Header
     })
-    Corner(LogoWrap, 29)
-    local logoStroke = Stroke(LogoWrap, T().Accent, 1.4, 0)
+    Corner(LogoWrap, 14)
+    local logoStroke = Stroke(LogoWrap, T().Border, 1, 0.08)
+    local logoGradient = New("UIGradient", {
+        Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, T().Surface3),
+            ColorSequenceKeypoint.new(1, T().Surface)
+        }),
+        Rotation = 135,
+        Parent = LogoWrap
+    })
 
     local Logo
     if config.Icon and config.Icon ~= "" then
@@ -635,9 +642,9 @@ function DriftwynUI:CreateWindow(config)
             BackgroundTransparency = 1,
             Size = UDim2.fromScale(1, 1),
             Font = Enum.Font.GothamBlack,
-            Text = "DH",
-            TextColor3 = T().Accent,
-            TextSize = 22,
+            Text = "D",
+            TextColor3 = T().Text,
+            TextSize = 21,
             ZIndex = 8,
             Parent = LogoWrap
         })
@@ -645,12 +652,12 @@ function DriftwynUI:CreateWindow(config)
 
     local Title = New("TextLabel", {
         BackgroundTransparency = 1,
-        Position = UDim2.fromOffset(92, 16),
-        Size = UDim2.new(0, 360, 0, 29),
+        Position = UDim2.fromOffset(84, 14),
+        Size = UDim2.new(0, 360, 0, 30),
         Font = Enum.Font.GothamBold,
         Text = config.Title or "Driftwyn Hub",
         TextColor3 = T().Text,
-        TextSize = 22,
+        TextSize = 21,
         TextXAlignment = Enum.TextXAlignment.Left,
         ZIndex = 7,
         Parent = Header
@@ -658,12 +665,12 @@ function DriftwynUI:CreateWindow(config)
 
     local Subtitle = New("TextLabel", {
         BackgroundTransparency = 1,
-        Position = UDim2.fromOffset(92, 45),
-        Size = UDim2.new(0, 360, 0, 18),
+        Position = UDim2.fromOffset(84, 43),
+        Size = UDim2.new(0, 360, 0, 17),
         Font = Enum.Font.Gotham,
         Text = config.Subtitle or "Modern UI",
-        TextColor3 = T().Accent,
-        TextSize = 14,
+        TextColor3 = T().TextDim,
+        TextSize = 11,
         TextXAlignment = Enum.TextXAlignment.Left,
         ZIndex = 7,
         Parent = Header
@@ -872,9 +879,9 @@ function DriftwynUI:CreateWindow(config)
         BackgroundTransparency = 1,
         Size = UDim2.fromScale(1, 1),
         Font = Enum.Font.GothamBold,
-        Text = "♨",
+        Text = "◆",
         TextColor3 = T().Accent,
-        TextSize = 18,
+        TextSize = 12,
         Parent = fireCircle
     })
 
@@ -884,7 +891,7 @@ function DriftwynUI:CreateWindow(config)
         Size = UDim2.new(1, -92, 0, 20),
         Font = Enum.Font.GothamBold,
         Text = string.upper(config.Title or "Driftwyn Hub"),
-        TextColor3 = T().Accent,
+        TextColor3 = T().Text,
         TextSize = 11,
         TextXAlignment = Enum.TextXAlignment.Left,
         Parent = Footer
@@ -1035,9 +1042,13 @@ function DriftwynUI:CreateWindow(config)
         Shadow.BackgroundColor3 = th.Shadow
         Header.BackgroundColor3 = th.Background
         Header.BackgroundTransparency = BackgroundImage.Visible and 0.78 or 0.03
-        headerLine.BackgroundColor3 = th.Border
+        headerLine.BackgroundColor3 = th.BorderSoft
         LogoWrap.BackgroundColor3 = th.Surface
-        logoStroke.Color = th.Accent
+        logoStroke.Color = th.Border
+        logoGradient.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, th.Surface3),
+            ColorSequenceKeypoint.new(1, th.Surface)
+        })
         Title.TextColor3 = th.Text
         Subtitle.TextColor3 = th.Accent
         Minimize.BackgroundColor3 = th.Surface
@@ -1061,7 +1072,7 @@ function DriftwynUI:CreateWindow(config)
         footerTop.BackgroundColor3 = th.BorderSoft
         fireCircle.BackgroundColor3 = th.Surface2
         fireIcon.TextColor3 = th.Accent
-        FooterName.TextColor3 = th.Accent
+        FooterName.TextColor3 = th.Text
         FooterVersion.TextColor3 = th.TextDim
         KeyTimeLabel.TextColor3 = th.Accent
         PlayTimeLabel.TextColor3 = th.TextDim
@@ -1237,9 +1248,9 @@ function DriftwynUI:CreateWindow(config)
             BackgroundTransparency = 1,
             Size = UDim2.fromScale(1, 1),
             Font = Enum.Font.GothamBlack,
-            Text = "DH",
-            TextColor3 = T().Accent,
-            TextSize = 18,
+            Text = "D",
+            TextColor3 = T().Text,
+            TextSize = 20,
             ZIndex = 302,
             Parent = MiniInner
         })
@@ -1252,7 +1263,7 @@ function DriftwynUI:CreateWindow(config)
         miniStroke.Color = th.Accent
 
         if MiniIconKind == "text" then
-            MiniIcon.TextColor3 = th.Accent
+            MiniIcon.TextColor3 = th.Text
         end
     end)
 
