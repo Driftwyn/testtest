@@ -779,19 +779,35 @@ function DriftwynUI:CreateWindow(config)
     Corner(SearchHint, 6)
     Stroke(SearchHint, T().BorderSoft, 1, 0.25)
 
-    -- Faint lower-left DH watermark from the reference.
-    -- Supply a dedicated decal later if you want the exact scratched DH artwork.
-    local SidebarWatermark = New("TextLabel", {
+    -- Minimal premium footer detail replaces the oversized DH watermark.
+    local SidebarFooterLine = New("Frame", {
+        BackgroundColor3 = T().BorderSoft,
+        BackgroundTransparency = 0.18,
+        BorderSizePixel = 0,
+        Position = UDim2.new(0, 22, 1, -82),
+        Size = UDim2.new(1, -44, 0, 1),
+        ZIndex = 6,
+        Parent = Sidebar
+    })
+    local SidebarFooterAccent = New("Frame", {
+        BackgroundColor3 = T().Accent,
+        BorderSizePixel = 0,
+        Position = UDim2.new(0, 22, 1, -82),
+        Size = UDim2.fromOffset(34, 2),
+        ZIndex = 7,
+        Parent = Sidebar
+    })
+    Corner(SidebarFooterAccent, 2)
+    local SidebarFooterLabel = New("TextLabel", {
         BackgroundTransparency = 1,
-        Position = UDim2.new(0, 30, 1, -230),
-        Size = UDim2.fromOffset(170, 95),
-        Font = Enum.Font.GothamBlack,
-        Text = "DH",
-        TextColor3 = T().Accent,
-        TextTransparency = 0.68,
-        TextSize = 66,
-        Rotation = -9,
-        ZIndex = 5,
+        Position = UDim2.new(0, 22, 1, -66),
+        Size = UDim2.new(1, -44, 0, 16),
+        Font = Enum.Font.GothamMedium,
+        Text = "DRIFTWYN  /  CONTROL CENTER",
+        TextColor3 = T().TextFaint,
+        TextSize = 9,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ZIndex = 6,
         Parent = Sidebar
     })
 
@@ -1049,7 +1065,9 @@ function DriftwynUI:CreateWindow(config)
         FooterVersion.TextColor3 = th.TextDim
         KeyTimeLabel.TextColor3 = th.Accent
         PlayTimeLabel.TextColor3 = th.TextDim
-        SidebarWatermark.TextColor3 = th.Accent
+        SidebarFooterLine.BackgroundColor3 = th.BorderSoft
+        SidebarFooterAccent.BackgroundColor3 = th.Accent
+        SidebarFooterLabel.TextColor3 = th.TextFaint
         SplitArrow.TextColor3 = th.Accent
         StatusDot.BackgroundColor3 = th.Accent
         dotStroke.Color = Lighten(th.Accent, 0.35)
