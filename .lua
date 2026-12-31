@@ -3400,6 +3400,205 @@ function DriftwynUI:CreateWindow(config)
         return Tab
     end
 
+    --====================================================
+    -- DRIFTWYN INTRO LOADING SCREEN
+    --====================================================
+    -- Enabled by default. Set LoadingScreen = false to disable.
+    if config.LoadingScreen ~= false then
+        local duration = math.clamp(tonumber(config.LoadingDuration) or 2.8, 1.2, 8)
+        local title = tostring(config.LoadingTitle or config.Title or "DRIFTWYN")
+        local subtitle = tostring(config.LoadingSubtitle or "INITIALIZING INTERFACE")
+
+        local overlay = New("Frame", {
+            Name = "DriftwynLoadingScreen",
+            BackgroundColor3 = Color3.fromRGB(7, 7, 10),
+            BorderSizePixel = 0,
+            Size = UDim2.fromScale(1, 1),
+            ZIndex = 1000,
+            Parent = ScreenGui
+        })
+        New("UIGradient", {
+            Color = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(15, 7, 12)),
+                ColorSequenceKeypoint.new(0.52, Color3.fromRGB(7, 7, 10)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(20, 5, 10))
+            }),
+            Rotation = 35,
+            Parent = overlay
+        })
+
+        local glow = New("Frame", {
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            Position = UDim2.fromScale(0.5, 0.41),
+            Size = UDim2.fromOffset(250, 250),
+            BackgroundColor3 = Color3.fromRGB(145, 25, 49),
+            BackgroundTransparency = 0.91,
+            BorderSizePixel = 0,
+            ZIndex = 1001,
+            Parent = overlay
+        })
+        Corner(glow, 999)
+
+        local emblem = New("Frame", {
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            Position = UDim2.fromScale(0.5, 0.36),
+            Size = UDim2.fromOffset(78, 78),
+            BackgroundColor3 = Color3.fromRGB(22, 13, 17),
+            BorderSizePixel = 0,
+            ZIndex = 1002,
+            Parent = overlay
+        })
+        Corner(emblem, 22)
+        Stroke(emblem, Color3.fromRGB(190, 42, 67), 1.5, 0.12)
+        New("TextLabel", {
+            BackgroundTransparency = 1,
+            Size = UDim2.fromScale(1, 1),
+            Font = Enum.Font.GothamBlack,
+            Text = "D",
+            TextColor3 = Color3.fromRGB(247, 238, 241),
+            TextSize = 44,
+            ZIndex = 1003,
+            Parent = emblem
+        })
+
+        New("TextLabel", {
+            AnchorPoint = Vector2.new(0.5, 0),
+            Position = UDim2.fromScale(0.5, 0.49),
+            Size = UDim2.new(0.85, 0, 0, 34),
+            BackgroundTransparency = 1,
+            Font = Enum.Font.GothamBold,
+            Text = string.upper(title),
+            TextColor3 = Color3.fromRGB(245, 239, 241),
+            TextSize = 22,
+            ZIndex = 1002,
+            Parent = overlay
+        })
+        New("TextLabel", {
+            AnchorPoint = Vector2.new(0.5, 0),
+            Position = UDim2.fromScale(0.5, 0.555),
+            Size = UDim2.new(0.85, 0, 0, 20),
+            BackgroundTransparency = 1,
+            Font = Enum.Font.GothamMedium,
+            Text = string.upper(subtitle),
+            TextColor3 = Color3.fromRGB(145, 126, 133),
+            TextSize = 10,
+            ZIndex = 1002,
+            Parent = overlay
+        })
+
+        local track = New("Frame", {
+            AnchorPoint = Vector2.new(0.5, 0),
+            Position = UDim2.fromScale(0.5, 0.635),
+            Size = UDim2.fromOffset(250, 3),
+            BackgroundColor3 = Color3.fromRGB(42, 31, 35),
+            BorderSizePixel = 0,
+            ZIndex = 1002,
+            Parent = overlay
+        })
+        Corner(track, 8)
+        local fill = New("Frame", {
+            Size = UDim2.fromScale(0, 1),
+            BackgroundColor3 = Color3.fromRGB(205, 48, 76),
+            BorderSizePixel = 0,
+            ZIndex = 1003,
+            Parent = track
+        })
+        Corner(fill, 8)
+        New("UIGradient", {
+            Color = ColorSequence.new(Color3.fromRGB(105, 18, 38), Color3.fromRGB(245, 75, 100)),
+            Parent = fill
+        })
+
+        local status = New("TextLabel", {
+            AnchorPoint = Vector2.new(0.5, 0),
+            Position = UDim2.fromScale(0.5, 0.665),
+            Size = UDim2.fromOffset(270, 18),
+            BackgroundTransparency = 1,
+            Font = Enum.Font.Gotham,
+            Text = "Preparing your experience...",
+            TextColor3 = Color3.fromRGB(135, 119, 125),
+            TextSize = 10,
+            ZIndex = 1002,
+            Parent = overlay
+        })
+        local percent = New("TextLabel", {
+            AnchorPoint = Vector2.new(0.5, 0),
+            Position = UDim2.fromScale(0.5, 0.695),
+            Size = UDim2.fromOffset(250, 18),
+            BackgroundTransparency = 1,
+            Font = Enum.Font.GothamMedium,
+            Text = "0%",
+            TextColor3 = Color3.fromRGB(205, 65, 89),
+            TextSize = 10,
+            ZIndex = 1002,
+            Parent = overlay
+        })
+        local skip = New("TextButton", {
+            AnchorPoint = Vector2.new(0.5, 1),
+            Position = UDim2.new(0.5, 0, 1, -28),
+            Size = UDim2.fromOffset(76, 26),
+            BackgroundColor3 = Color3.fromRGB(25, 18, 21),
+            BorderSizePixel = 0,
+            Font = Enum.Font.GothamBold,
+            Text = "SKIP  »",
+            TextColor3 = Color3.fromRGB(174, 150, 158),
+            TextSize = 9,
+            AutoButtonColor = false,
+            ZIndex = 1002,
+            Parent = overlay
+        })
+        Corner(skip, 7)
+        Stroke(skip, Color3.fromRGB(75, 43, 52), 1, 0.35)
+
+        local finished = false
+        local function closeLoading()
+            if finished or not overlay.Parent then return end
+            finished = true
+            Tween(overlay, 0.38, {BackgroundTransparency = 1}, Enum.EasingStyle.Quad)
+            for _, obj in ipairs(overlay:GetDescendants()) do
+                if obj:IsA("TextLabel") or obj:IsA("TextButton") then
+                    Tween(obj, 0.25, {TextTransparency = 1, BackgroundTransparency = 1}, Enum.EasingStyle.Quad)
+                elseif obj:IsA("Frame") then
+                    Tween(obj, 0.3, {BackgroundTransparency = 1}, Enum.EasingStyle.Quad)
+                elseif obj:IsA("UIStroke") then
+                    Tween(obj, 0.25, {Transparency = 1}, Enum.EasingStyle.Quad)
+                end
+            end
+            task.delay(0.42, function()
+                if overlay.Parent then overlay:Destroy() end
+            end)
+        end
+        skip.Activated:Connect(closeLoading)
+
+        task.spawn(function()
+            local messages = {
+                "Preparing your experience...",
+                "Loading interface modules...",
+                "Applying Driftwyn theme...",
+                "Almost ready..."
+            }
+            local started = os.clock()
+            Tween(glow, 1.4, {Size = UDim2.fromOffset(310, 310)}, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+            while not finished do
+                local alpha = math.clamp((os.clock() - started) / duration, 0, 1)
+                local eased = 1 - (1 - alpha) ^ 3
+                fill.Size = UDim2.fromScale(eased, 1)
+                percent.Text = tostring(math.floor(eased * 100)) .. "%"
+                status.Text = messages[math.min(4, math.floor(alpha * 4) + 1)]
+                emblem.Rotation = math.sin(os.clock() * 1.7) * 3
+                glow.BackgroundTransparency = 0.90 + (math.sin(os.clock() * 2) + 1) * 0.025
+                if alpha >= 1 then break end
+                RunService.Heartbeat:Wait()
+            end
+            if not finished then
+                status.Text = "Ready. Welcome to Driftwyn."
+                percent.Text = "100%"
+                task.wait(0.2)
+                closeLoading()
+            end
+        end)
+    end
+
     Window.CreateTab = Window.AddTab
     return Window
 end
